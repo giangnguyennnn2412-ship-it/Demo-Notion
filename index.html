@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="matcha">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MY LIFE PLANNER ✨ | Customizable Digital Workspace</title>
+  <meta name="description" content="A connected life planner for goals, projects, tasks, habits, finance, study, wellness and reflection." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+
+  <div class="motion-backdrop" aria-hidden="true">
+    <span class="motion-orb motion-orb-one"></span>
+    <span class="motion-orb motion-orb-two"></span>
+    <span class="motion-orb motion-orb-three"></span>
+    <span class="motion-spark motion-spark-one">✦</span>
+    <span class="motion-spark motion-spark-two">✧</span>
+    <span class="motion-spark motion-spark-three">✦</span>
+  </div>
+
+  <div id="toastStack" class="toast-stack" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Top Floating Control Bar -->
+  <header class="top-nav">
+    <div class="nav-brand">
+      <span class="sparkle-icon">✨</span>
+      <span class="brand-title" id="brandTitle">MY LIFE PLANNER</span>
+    </div>
+
+    <!-- Theme Switcher -->
+    <div class="theme-selector-group">
+      <span class="theme-label"><i class="fa-solid fa-palette"></i> Aesthetic Themes:</span>
+      <button class="theme-pill active" data-set-theme="matcha" title="Matcha Zen">🍵 Matcha</button>
+      <button class="theme-pill" data-set-theme="mocha" title="Warm Mocha">☕ Mocha</button>
+      <button class="theme-pill" data-set-theme="lavender" title="Lavender Cloud">💜 Lavender</button>
+      <button class="theme-pill" data-set-theme="midnight" title="Midnight Cyber">🌑 Midnight</button>
+      <button class="theme-pill" data-set-theme="sand" title="Minimal Sand">☁️ Sand</button>
+    </div>
+
+    <div class="nav-actions">
+      <button id="editTextModeBtn" class="btn-icon-pill" title="Sửa trực tiếp nội dung trên dashboard" aria-pressed="false">
+        <i class="fa-solid fa-pen-to-square"></i> <span>Edit</span>
+      </button>
+      <button id="addComponentBtn" class="btn-icon-pill" title="Thêm thành phần mới vào dashboard">
+        <i class="fa-solid fa-square-plus"></i> <span>Add widget</span>
+      </button>
+      <button id="openCustomizeBtn" class="btn-icon-pill" title="Tùy chỉnh toàn bộ template">
+        <i class="fa-solid fa-sliders"></i> <span>Customize</span>
+      </button>
+      <button id="ambientSoundToggle" class="btn-icon-pill" title="Bật hoặc tắt nhạc nền Lo-Fi" aria-pressed="false">
+        <i id="ambientSoundIcon" class="fa-solid fa-volume-xmark"></i> <span id="soundLabel">Lo-Fi: OFF</span>
+      </button>
+      <button id="uiSoundToggle" class="btn-icon-pill" title="Bật hoặc tắt hiệu ứng âm thanh giao diện" aria-pressed="true">
+        <i id="uiSoundIcon" class="fa-solid fa-bell"></i> <span id="sfxLabel">SFX: ON</span>
+      </button>
+      <button id="openExportBtn" class="btn-primary-pill">
+        <i class="fa-solid fa-cloud-arrow-down"></i> Export to Notion
+      </button>
+    </div>
+  </header>
+
+  <div class="app-layout">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="profile-card">
+        <div class="avatar-ring">
+          <div class="avatar-inner">🌿</div>
+        </div>
+        <div class="profile-info">
+          <h3 id="userNameDisplay">My Life Workspace</h3>
+          <p class="profile-status" id="profileStatus">"Design your days with intention"</p>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <div class="menu-category">MAIN DASHBOARD</div>
+        <a href="#dashboard" class="menu-link active" data-view="dashboard">
+          <i class="fa-solid fa-house-chimney"></i> <span data-nav-label="dashboard">Command Center</span>
+        </a>
+        <a href="#habits" class="menu-link" data-view="habits">
+          <i class="fa-solid fa-seedling"></i> <span data-nav-label="habits">Daily Habits & Streaks</span>
+        </a>
+        <a href="#tasks" class="menu-link" data-view="tasks">
+          <i class="fa-solid fa-list-check"></i> <span data-nav-label="tasks">Master Task & Projects</span>
+        </a>
+
+        <div class="menu-category">LIFE HUBS</div>
+        <a href="#finance" class="menu-link" data-view="finance">
+          <i class="fa-solid fa-wallet"></i> <span data-nav-label="finance">50/30/20 Finance Hub</span>
+        </a>
+        <a href="#academics" class="menu-link" data-view="academics">
+          <i class="fa-solid fa-graduation-cap"></i> <span data-nav-label="academics">Academics & Study</span>
+        </a>
+        <a href="#wellness" class="menu-link" data-view="wellness">
+          <i class="fa-solid fa-heart-pulse"></i> <span data-nav-label="wellness">Wellness & Meal Prep</span>
+        </a>
+        <a href="#media" class="menu-link" data-view="media">
+          <i class="fa-solid fa-book-bookmark"></i> <span data-nav-label="media">Book & Media Library</span>
+        </a>
+        <a href="#journal" class="menu-link" data-view="journal">
+          <i class="fa-solid fa-feather-pointed"></i> <span data-nav-label="journal">Daily Reflection</span>
+        </a>
+      </nav>
+
+      <!-- Mini Pomodoro in Sidebar -->
+      <div class="sidebar-widget pomodoro-card">
+        <div class="pomo-header">
+          <span><i class="fa-solid fa-stopwatch"></i> Focus Pomodoro</span>
+          <span class="pomo-mode-badge" id="pomoModeBadge">Focus</span>
+        </div>
+        <div class="pomo-time" id="pomoDisplay">25:00</div>
+        <div class="pomo-controls">
+          <button id="pomoStartBtn" class="btn-pomo" aria-label="Bắt đầu hoặc tạm dừng Pomodoro"><i class="fa-solid fa-play"></i></button>
+          <button id="pomoResetBtn" class="btn-pomo" aria-label="Đặt lại Pomodoro"><i class="fa-solid fa-rotate-right"></i></button>
+          <button id="pomoBreakBtn" class="btn-pomo-sub">5m Break</button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="template-version" id="templateVersion">MY LIFE PLANNER</div>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Content -->
+    <main class="main-content">
+
+      <!-- Header Banner / Cover with Cover Switcher -->
+      <div class="banner-wrapper">
+        <div class="banner-image" id="bannerCover">
+          <div class="banner-overlay"></div>
+          <div class="banner-controls">
+            <button class="btn-banner-change" id="changeCoverBtn">
+              <i class="fa-solid fa-image"></i> Change Cover
+            </button>
+          </div>
+        </div>
+        
+        <div class="banner-header-content">
+          <div class="page-icon-badge">✨</div>
+          <div class="page-title-row">
+            <h1 class="page-title" id="workspaceTitle">My Life Planner • Digital Workspace</h1>
+            <div class="page-tags">
+              <span class="tag-pill">🌱 2026 That Girl Era</span>
+              <span class="tag-pill">🎯 Goal Driven</span>
+              <span class="tag-pill">✨ Aesthetic Minimal</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Status & Quote Bar -->
+      <section class="quote-status-grid" data-dashboard-widget="dailyOverview">
+        <div class="glass-card status-clock-card">
+          <div class="clock-display">
+            <div class="time-large" id="liveClock">00:00:00</div>
+            <div class="date-subtitle" id="liveDate">Chủ Nhật, 30 Tháng 8, 2026</div>
+          </div>
+          <div class="weather-pill">
+            <i class="fa-solid fa-cloud-sun weather-icon"></i>
+            <div>
+              <div class="weather-temp">27°C • Sunny Glow</div>
+              <div class="weather-city">Ho Chi Minh City, VN</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card quote-card">
+          <div class="quote-header">
+            <i class="fa-solid fa-sparkles quote-sparkle"></i> DAILY INSPIRATION
+          </div>
+          <p class="quote-text" id="dailyQuote">
+            "Your habits shape your identity, and your identity shapes your reality. Small daily wins compound into extraordinary lives."
+          </p>
+          <div class="quote-author" id="quoteAuthor">— James Clear, Atomic Habits</div>
+        </div>
+      </section>
+
+      <!-- VIEW: DASHBOARD (Default) -->
+      <div class="view-panel active" id="view-dashboard">
+
+        <div class="dashboard-builder-bar">
+          <div>
+            <strong><i class="fa-solid fa-wand-magic-sparkles"></i> Workspace Builder</strong>
+            <span>Sửa chữ trực tiếp, thêm widget mới hoặc bật/tắt thành phần trong Customize.</span>
+          </div>
+          <div class="builder-actions">
+            <button class="btn-secondary-pill" id="dashboardEditBtn"><i class="fa-solid fa-pen"></i> Edit content</button>
+            <button class="btn-primary-pill" id="dashboardAddWidgetBtn"><i class="fa-solid fa-plus"></i> Add component</button>
+          </div>
+        </div>
+        
+        <!-- Quick Nav Cards Grid -->
+        <div class="quick-nav-grid" data-dashboard-widget="quickLinks">
+          <div class="nav-tile" data-jump="habits">
+            <div class="tile-icon icon-sage">🌿</div>
+            <div class="tile-details">
+              <h4>Habit Streak</h4>
+              <p><span id="dashboardHabitSummary">5/5 Completed</span> (100%)</p>
+            </div>
+            <i class="fa-solid fa-chevron-right tile-arrow"></i>
+          </div>
+
+          <div class="nav-tile" data-jump="tasks">
+            <div class="tile-icon icon-rose">⚡</div>
+            <div class="tile-details">
+              <h4>Today's Top 3</h4>
+              <p><span id="dashboardTaskSummary">2 Pending</span></p>
+            </div>
+            <i class="fa-solid fa-chevron-right tile-arrow"></i>
+          </div>
+
+          <div class="nav-tile" data-jump="finance">
+            <div class="tile-icon icon-gold">💰</div>
+            <div class="tile-details">
+              <h4>Monthly Budget</h4>
+              <p>64% of 50/30/20 Safe</p>
+            </div>
+            <i class="fa-solid fa-chevron-right tile-arrow"></i>
+          </div>
+
+          <div class="nav-tile" data-jump="academics">
+            <div class="tile-icon icon-lavender">🎓</div>
+            <div class="tile-details">
+              <h4>Study Progress</h4>
+              <p>GPA 3.85 • 3 Assignments Due</p>
+            </div>
+            <i class="fa-solid fa-chevron-right tile-arrow"></i>
+          </div>
+        </div>
+
+        <!-- Connected effectiveness tracker -->
+        <section class="glass-card efficiency-card" data-dashboard-widget="efficiency">
+          <div class="section-header efficiency-header">
+            <div class="title-with-icon">
+              <span class="sec-icon">📈</span>
+              <div>
+                <h3>Weekly Efficiency & Momentum</h3>
+                <p class="section-sub">Tổng hợp tự động từ task, habit, deadline và thời gian focus</p>
+              </div>
+            </div>
+            <button class="btn-secondary-pill compact" id="logFocusBtn"><i class="fa-solid fa-stopwatch"></i> +25m Focus</button>
+          </div>
+          <div class="efficiency-layout">
+            <div class="score-ring" id="efficiencyScoreRing" style="--score: 0">
+              <div><strong id="efficiencyScore">0</strong><span>/100</span></div>
+              <small>Momentum score</small>
+            </div>
+            <div class="efficiency-metrics">
+              <div><span>Task completion</span><strong id="efficiencyTaskRate">0%</strong></div>
+              <div><span>Habit consistency</span><strong id="efficiencyHabitRate">0%</strong></div>
+              <div><span>On-time rate</span><strong id="efficiencyOnTimeRate">0%</strong></div>
+              <div><span>Focus this week</span><strong id="efficiencyFocusTime">0m</strong></div>
+            </div>
+            <div class="weekly-trend-wrap">
+              <div class="weekly-trend" id="efficiencyTrend" aria-label="Biểu đồ hiệu quả 7 ngày"></div>
+              <p class="efficiency-insight" id="efficiencyInsight">Hoàn thành một hành động để bắt đầu đo momentum.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2 Column Master Layout -->
+        <div class="dashboard-2col-layout">
+          
+          <!-- Left Column: Daily Habits & Priorities -->
+          <div class="col-main">
+            
+            <!-- Habit Tracker Widget -->
+            <div class="glass-card section-card" data-dashboard-widget="habits">
+              <div class="section-header">
+                <div class="title-with-icon">
+                  <span class="sec-icon">🌱</span>
+                  <div>
+                    <h3>Daily Habits & Morning Routine</h3>
+                    <p class="section-sub">Build micro-routines that turn into superpowers</p>
+                  </div>
+                </div>
+                <div class="progress-badge" id="habitProgressPercentage">100%</div>
+              </div>
+
+              <!-- Progress bar -->
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="habitProgressBar" style="width: 100%;"></div>
+              </div>
+
+              <div class="habits-list" id="habitsList">
+                <!-- Dynamically Rendered Habits -->
+              </div>
+
+              <div class="add-item-row">
+                <input type="text" id="newHabitInput" placeholder="+ Thêm thói quen mới (vd: Uống 2L nước, Đọc 10 trang sách)..." />
+                <button id="addHabitBtn" class="btn-add"><i class="fa-solid fa-plus"></i> Thêm</button>
+              </div>
+            </div>
+
+            <!-- Master Task & Priority Board -->
+            <div class="glass-card section-card" data-dashboard-widget="tasks">
+              <div class="section-header">
+                <div class="title-with-icon">
+                  <span class="sec-icon">🎯</span>
+                  <div>
+                    <h3>Today's Focus & Master Tasks</h3>
+                    <p class="section-sub">Eisenhower Matrix Priority & Action Hub</p>
+                  </div>
+                </div>
+                <div class="task-filter-pills">
+                  <button class="filter-pill active" data-task-filter="all">All</button>
+                  <button class="filter-pill" data-task-filter="p1">⚡ P1 Focus</button>
+                  <button class="filter-pill" data-task-filter="pending">Pending</button>
+                  <button class="filter-pill" data-task-filter="completed">Done</button>
+                </div>
+              </div>
+
+              <div class="tasks-list" id="tasksList">
+                <!-- Dynamically Rendered Tasks -->
+              </div>
+
+              <form id="addTaskForm" class="add-task-form task-form-scientific">
+                <div class="task-form-heading">
+                  <strong><i class="fa-solid fa-diagram-project"></i> Tạo task có liên kết</strong>
+                  <span>Goal → Area → Task → Dependency</span>
+                </div>
+                <label class="field-wide">Tên task
+                  <input type="text" id="taskTitleInput" placeholder="Hành động cụ thể, bắt đầu bằng động từ..." required />
+                </label>
+                <label class="field-wide">Goal / Outcome
+                  <input type="text" id="taskGoalInput" placeholder="Kết quả lớn mà task này phục vụ..." required />
+                </label>
+                <label>Area
+                  <select id="taskCategorySelect" required></select>
+                </label>
+                <label>Impact
+                  <select id="taskImpactSelect">
+                    <option value="high">High — tác động lớn</option>
+                    <option value="medium" selected>Medium — tác động vừa</option>
+                    <option value="low">Low — tác động nhỏ</option>
+                  </select>
+                </label>
+                <label>Urgency
+                  <select id="taskUrgencySelect">
+                    <option value="now">Now — cần xử lý ngay</option>
+                    <option value="soon" selected>Soon — trong tuần</option>
+                    <option value="later">Later — có thể lên lịch</option>
+                  </select>
+                </label>
+                <label>Deadline
+                  <input type="date" id="taskDueDateInput" required />
+                </label>
+                <label>Thời lượng dự kiến
+                  <input type="number" id="taskEstimateInput" min="5" step="5" value="30" aria-label="Thời lượng dự kiến theo phút" />
+                </label>
+                <label>Phụ thuộc vào
+                  <select id="taskDependencySelect">
+                    <option value="">Không có dependency</option>
+                  </select>
+                </label>
+                <button type="submit" class="btn-add task-submit"><i class="fa-solid fa-link"></i> Thêm Task Liên Kết</button>
+              </form>
+            </div>
+
+          </div>
+
+          <!-- Right Column: Vision Board, Spotify Embed, Quick Notes -->
+          <div class="col-side">
+            
+            <!-- Vision Board & Goal Spotlight -->
+            <div class="glass-card vision-board-card" data-dashboard-widget="vision">
+              <div class="section-header">
+                <div class="title-with-icon">
+                  <span class="sec-icon">✨</span>
+                  <h3>Vision Board & Goals</h3>
+                </div>
+                <span class="tag-pill">2026 Vision</span>
+              </div>
+              <div class="vision-grid">
+                <div class="vision-tile">
+                  <div class="vision-img-placeholder matcha-accent">
+                    <span>🧘 Self Care</span>
+                  </div>
+                  <p>Peace & Balanced Mind</p>
+                </div>
+                <div class="vision-tile">
+                  <div class="vision-img-placeholder mocha-accent">
+                    <span>☕ Aesthetic Life</span>
+                  </div>
+                  <p>Cozy Study & Focus</p>
+                </div>
+                <div class="vision-tile">
+                  <div class="vision-img-placeholder lavender-accent">
+                    <span>💰 $10k/Month</span>
+                  </div>
+                  <p>Financial Freedom & Business</p>
+                </div>
+                <div class="vision-tile">
+                  <div class="vision-img-placeholder sand-accent">
+                    <span>✈️ Travel World</span>
+                  </div>
+                  <p>Japan & Europe Trip</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Lo-Fi Spotify Style Player -->
+            <div class="glass-card lofi-player-card" data-dashboard-widget="music">
+              <div class="player-header">
+                <div class="music-wave" id="musicWaveIndicator">
+                  <span></span><span></span><span></span><span></span>
+                </div>
+                <span id="playerStatusText">Chill Lofi Radio • Focus Mode</span>
+              </div>
+              <div class="player-body">
+                <div class="track-art" id="trackIcon">☕</div>
+                <div class="track-details">
+                  <div class="track-title" id="trackTitle">Midnight Matcha Beats</div>
+                  <div class="track-artist" id="trackArtist">Focus Sound Lab • Study Ambience</div>
+                </div>
+              </div>
+              <div class="player-controls">
+                <button class="btn-play-action" id="prevTrackBtn" aria-label="Bản nhạc trước"><i class="fa-solid fa-backward-step"></i></button>
+                <button class="btn-play-action main-play" id="mainPlayBtn" aria-label="Bật hoặc tắt nhạc nền"><i class="fa-solid fa-play" id="playIcon"></i></button>
+                <button class="btn-play-action" id="nextTrackBtn" aria-label="Bản nhạc tiếp theo"><i class="fa-solid fa-forward-step"></i></button>
+              </div>
+              <audio id="customAudioPlayer" loop preload="metadata"></audio>
+            </div>
+
+            <!-- Quick Brain Dump / Sticky Note -->
+            <div class="glass-card sticky-note-card" data-dashboard-widget="notes">
+              <div class="section-header">
+                <div class="title-with-icon">
+                  <span class="sec-icon">📝</span>
+                  <h3>Brain Dump & Quick Notes</h3>
+                </div>
+                <span class="auto-save-tag"><i class="fa-solid fa-check"></i> Auto-saved</span>
+              </div>
+              <textarea id="brainDumpNote" class="sticky-textarea" placeholder="Ghi chú nhanh ý tưởng, suy nghĩ bất chợt, link tài liệu hoặc lời nhắc nhở cho bản thân..."></textarea>
+            </div>
+
+          </div>
+
+        </div>
+
+        <section class="custom-components-section" id="customComponentsSection" data-dashboard-widget="customComponents">
+          <div class="custom-components-header">
+            <div>
+              <h3><i class="fa-solid fa-shapes"></i> My Components</h3>
+              <p>Các thành phần do bạn tự tạo. Có thể sửa, sắp xếp hoặc xóa bất kỳ lúc nào.</p>
+            </div>
+            <button class="btn-secondary-pill" id="inlineAddWidgetBtn"><i class="fa-solid fa-plus"></i> Add component</button>
+          </div>
+          <div class="custom-widgets-grid" id="customWidgetsGrid" data-custom-widgets-for="dashboard"></div>
+          <div class="custom-widgets-empty" id="customWidgetsEmpty">Chưa có component riêng — hãy thêm note, checklist, metric hoặc link.</div>
+        </section>
+
+      </div>
+
+      <!-- VIEW: HABITS (Extended) -->
+      <div class="view-panel" id="view-habits">
+        <div class="view-header-banner">
+          <h2 data-section-heading="habits">🌱 Habit Mastery & 66-Day Identity System</h2>
+          <p>Xây dựng thói quen vững chắc theo nguyên lý Atomic Habits. Theo dõi chuỗi Streak & tỷ lệ hoàn thành mỗi tuần.</p>
+        </div>
+        
+        <div class="habits-extended-grid">
+          <div class="glass-card section-card">
+            <h3>🔥 Weekly Habit Matrix (Thứ 2 - Chủ Nhật)</h3>
+            <div class="weekly-habit-table-wrapper">
+              <table class="aura-table">
+                <thead>
+                  <tr>
+                    <th>Thói quen</th>
+                    <th>T2</th>
+                    <th>T3</th>
+                    <th>T4</th>
+                    <th>T5</th>
+                    <th>T6</th>
+                    <th>T7</th>
+                    <th>CN</th>
+                    <th>Streak</th>
+                    <th>Tiến độ</th>
+                  </tr>
+                </thead>
+                <tbody id="weeklyHabitsBody">
+                  <!-- Rendered dynamically -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW: TASKS (Extended) -->
+      <div class="view-panel" id="view-tasks">
+        <div class="view-header-banner">
+          <h2 data-section-heading="tasks">⚡ Master Task & Project Action Hub</h2>
+          <p>Task được nối với Goal, Area và Dependency; P1–P3 tự tính từ Impact × Urgency.</p>
+        </div>
+
+        <div class="task-science-grid" aria-label="Tổng quan hệ thống task">
+          <div class="task-science-card"><span>Goals đang phục vụ</span><strong id="taskGoalCount">0</strong></div>
+          <div class="task-science-card"><span>Task được liên kết</span><strong id="taskLinkedCount">0</strong></div>
+          <div class="task-science-card"><span>Đang bị chặn</span><strong id="taskBlockedCount">0</strong></div>
+          <div class="task-science-card"><span>Khối lượng còn lại</span><strong id="taskEffortTotal">0m</strong></div>
+        </div>
+
+        <div class="kanban-board-grid">
+          <div class="kanban-column" id="kanbanP1">
+            <div class="kanban-col-header p1-header">
+              <span>⚡ P1: Cấp bách & Quan trọng</span>
+              <span class="count-badge" id="countP1">0</span>
+            </div>
+            <div class="kanban-cards-list" id="kanbanListP1"></div>
+          </div>
+
+          <div class="kanban-column" id="kanbanP2">
+            <div class="kanban-col-header p2-header">
+              <span>🔥 P2: Deep Work (Quan trọng)</span>
+              <span class="count-badge" id="countP2">0</span>
+            </div>
+            <div class="kanban-cards-list" id="kanbanListP2"></div>
+          </div>
+
+          <div class="kanban-column" id="kanbanP3">
+            <div class="kanban-col-header p3-header">
+              <span>🌱 P3: Việc nhẹ & Ủy quyền</span>
+              <span class="count-badge" id="countP3">0</span>
+            </div>
+            <div class="kanban-cards-list" id="kanbanListP3"></div>
+          </div>
+
+          <div class="kanban-column" id="kanbanDone">
+            <div class="kanban-col-header done-header">
+              <span>✅ Hoàn thành</span>
+              <span class="count-badge" id="countDone">0</span>
+            </div>
+            <div class="kanban-cards-list" id="kanbanListDone"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW: FINANCE 50/30/20 -->
+      <div class="view-panel" id="view-finance">
+        <div class="view-header-banner">
+          <h2 data-section-heading="finance">💰 Smart 50/30/20 Finance & Wealth</h2>
+          <p>Tự động phân bổ thu nhập theo phương pháp 50% Nhu cầu thiết yếu, 30% Sở thích & 20% Tiết kiệm / Đầu tư.</p>
+        </div>
+
+        <div class="finance-overview-grid">
+          <div class="glass-card fin-stat-card">
+            <div class="fin-stat-label">Tổng Thu Nhập Tháng</div>
+            <div class="fin-stat-value" id="finTotalIncome">35,000,000 ₫</div>
+            <div class="fin-stat-sub text-success"><i class="fa-solid fa-arrow-trend-up"></i> +12% so với tháng trước</div>
+          </div>
+          <div class="glass-card fin-stat-card">
+            <div class="fin-stat-label">Tổng Chi Tiêu Đã Dùng</div>
+            <div class="fin-stat-value" id="finTotalExpense">18,250,000 ₫</div>
+            <div class="fin-stat-sub text-warning"><i class="fa-solid fa-circle-notch"></i> 52% ngân sách tháng</div>
+          </div>
+          <div class="glass-card fin-stat-card">
+            <div class="fin-stat-label">Đã Tiết Kiệm & Đầu Tư</div>
+            <div class="fin-stat-value" id="finTotalSavings">10,500,000 ₫</div>
+            <div class="fin-stat-sub text-info"><i class="fa-solid fa-piggy-bank"></i> Đạt mục tiêu 20% Rule</div>
+          </div>
+          <div class="glass-card fin-stat-card">
+            <div class="fin-stat-label">Số Dư Còn Lại</div>
+            <div class="fin-stat-value text-primary" id="finRemainingBudget">6,250,000 ₫</div>
+            <div class="fin-stat-sub text-success">An toàn chi tiêu</div>
+          </div>
+        </div>
+
+        <!-- 50/30/20 Visual Budget Bars -->
+        <div class="glass-card section-card">
+          <div class="section-header">
+            <h3>📊 Phân bổ ngân sách chuẩn 50 / 30 / 20</h3>
+            <button class="btn-secondary-pill compact" id="editBudgetRulesBtn"><i class="fa-solid fa-sliders"></i> Edit ratios</button>
+          </div>
+          <div class="budget-rule-grid">
+            <div class="budget-rule-col">
+              <div class="rule-title">
+                <span>🏠 50% Nhu cầu thiết yếu (Needs)</span>
+                <span id="needsPercent">65% used</span>
+              </div>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="needsProgressFill" style="width: 65%; background: var(--accent-color);"></div>
+              </div>
+              <div class="rule-desc">Thuê nhà, ăn uống, hóa đơn, di chuyển</div>
+            </div>
+
+            <div class="budget-rule-col">
+              <div class="rule-title">
+                <span>🛍️ 30% Mong muốn (Wants)</span>
+                <span id="wantsPercent">40% used</span>
+              </div>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="wantsProgressFill" style="width: 40%; background: #e09f67;"></div>
+              </div>
+              <div class="rule-desc">Café, shopping, du lịch, giải trí, ăn ngoài</div>
+            </div>
+
+            <div class="budget-rule-col">
+              <div class="rule-title">
+                <span>💎 20% Tiết kiệm & Đầu tư</span>
+                <span id="savingsPercent">100% saved</span>
+              </div>
+              <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="savingsProgressFill" style="width: 100%; background: #58b387;"></div>
+              </div>
+              <div class="rule-desc">Quỹ khẩn cấp, chứng khoán, vàng, sinking funds</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Transactions Table -->
+        <div class="glass-card section-card">
+          <div class="section-header">
+            <h3>💸 Nhật Ký Thu Chi & Giao Dịch Gần Đây</h3>
+            <button id="addTransactionBtn" class="btn-add"><i class="fa-solid fa-plus"></i> Thêm Giao Dịch</button>
+          </div>
+          <div class="table-responsive">
+            <table class="aura-table">
+              <thead>
+                <tr>
+                  <th>Ngày</th>
+                  <th>Khoản mục</th>
+                  <th>Phân loại (50/30/20)</th>
+                  <th>Ví thanh toán</th>
+                  <th>Số tiền</th>
+                  <th>Hành động</th>
+                </tr>
+              </thead>
+              <tbody id="transactionsTableBody">
+                <!-- Dynamically populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- VIEW: ACADEMICS & STUDY -->
+      <div class="view-panel" id="view-academics">
+        <div class="view-header-banner">
+          <h2 data-section-heading="academics">🎓 Academic & University Life Hub</h2>
+          <p>Quản lý môn học, theo dõi lịch nộp bài tập (Deadlines), tính điểm GPA và phương pháp Cornell Note-Taking.</p>
+        </div>
+
+        <div class="academic-grid">
+          <div class="glass-card section-card">
+            <div class="section-header">
+              <h3>📚 Môn học kỳ này (Semester 1 - 2026)</h3>
+              <div class="academic-header-actions"><div class="tag-pill" id="academicGpaBadge">GPA Dự Kiến: 3.85 / 4.0</div><button class="btn-secondary-pill compact" id="addCourseBtn"><i class="fa-solid fa-plus"></i> Course</button></div>
+            </div>
+            <div class="courses-list" id="coursesList">
+              <!-- Courses items -->
+            </div>
+          </div>
+
+          <div class="glass-card section-card">
+            <div class="section-header">
+              <h3>⏰ Deadline & Lịch Thi Sắp Tới</h3>
+              <div class="academic-header-actions"><span class="badge-urgent" id="deadlineCountBadge">3 Bài Cần Nộp</span><button class="btn-secondary-pill compact" id="addDeadlineBtn"><i class="fa-solid fa-plus"></i> Deadline</button></div>
+            </div>
+            <div class="deadlines-list" id="deadlinesList">
+              <!-- Deadlines items -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW: WELLNESS -->
+      <div class="view-panel" id="view-wellness">
+        <div class="view-header-banner">
+          <h2 data-section-heading="wellness">🌿 Self-Care, Wellness & Meal Planner</h2>
+          <p>Lên thực đơn tuần, theo dõi lượng nước uống, thói quen skincare và nhật ký luyện tập.</p>
+        </div>
+
+        <div class="wellness-grid">
+          <div class="glass-card section-card">
+            <div class="section-header"><h3>💧 Water Tracker (Mục tiêu 2.5L / ngày)</h3><button class="btn-secondary-pill compact" id="resetWaterBtn"><i class="fa-solid fa-rotate-left"></i> Reset</button></div>
+            <div class="water-tracker-row" id="waterTrackerRow">
+              <!-- Water cups -->
+            </div>
+            <p class="water-stat-text" id="waterStatText">Đã uống: 1500ml / 2500ml (60%)</p>
+          </div>
+
+          <div class="glass-card section-card">
+            <div class="section-header"><h3>🥗 Weekly Meal Planner & Prep</h3><button class="btn-secondary-pill compact" id="addMealBtn"><i class="fa-solid fa-plus"></i> Meal</button></div>
+            <div class="meal-prep-grid" id="mealPrepGrid">
+              <!-- Meal prep days -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW: BOOK & MEDIA LIBRARY -->
+      <div class="view-panel" id="view-media">
+        <div class="view-header-banner">
+          <h2 data-section-heading="media">📚 Aesthetic Book & Media Sanctuary</h2>
+          <p>Thư viện sách cá nhân, theo dõi tiến độ đọc sách, đánh giá 5 sao & trích dẫn tâm đắc (Second Brain).</p>
+        </div>
+
+        <div class="hub-inline-actions"><button class="btn-primary-pill" id="addBookBtn"><i class="fa-solid fa-plus"></i> Add book / media</button></div>
+        <div class="media-library-grid" id="booksGrid">
+          <!-- Dynamic Book Cards with Progress Bars -->
+        </div>
+      </div>
+
+      <!-- VIEW: JOURNAL & REFLECTION -->
+      <div class="view-panel" id="view-journal">
+        <div class="view-header-banner">
+          <h2 data-section-heading="journal">✨ Daily Gratitude & Mindful Reflections</h2>
+          <p>Nhật ký tự chăm sóc tâm hồn, chấm điểm năng lượng ngày và ghi lại 3 điều biết ơn mỗi ngày.</p>
+        </div>
+
+        <div class="glass-card section-card journal-editor-card">
+          <div class="mood-selector-bar">
+            <span>Tâm trạng hôm nay của bạn:</span>
+            <div class="mood-emojis">
+              <button class="mood-btn active" data-mood="Productive">⚡ Tràn trề năng lượng</button>
+              <button class="mood-btn" data-mood="Calm">🌿 Bình yên & Thư thái</button>
+              <button class="mood-btn" data-mood="Grateful">🌸 Biết ơn & Hạnh phúc</button>
+              <button class="mood-btn" data-mood="Tired">😴 Hơi mệt mỏi</button>
+            </div>
+          </div>
+
+          <div class="gratitude-inputs">
+            <h4>🌟 3 Điều tôi biết ơn hôm nay:</h4>
+            <input type="text" class="gratitude-input" placeholder="1. Buổi sáng tỉnh dậy khỏe mạnh và ly cà phê thơm ngon..." />
+            <input type="text" class="gratitude-input" placeholder="2. Hoàn thành được task quan trọng cho dự án..." />
+            <input type="text" class="gratitude-input" placeholder="3. Một khoảnh khắc thư giãn yên bình..." />
+          </div>
+
+          <div class="journal-entry-area">
+            <h4>📖 Nhật ký tự sự:</h4>
+            <textarea class="journal-textarea" placeholder="Hôm nay bạn đã học được điều gì mới? Có khoảnh khắc nào khiến bạn mỉm cười? Hãy ghi lại chân thật nhất..."></textarea>
+          </div>
+
+          <div class="journal-actions">
+            <button class="btn-primary-pill" id="saveJournalBtn"><i class="fa-solid fa-floppy-disk"></i> Lưu Nhật Ký Ngày</button>
+          </div>
+        </div>
+
+        <div class="glass-card section-card journal-history-card">
+          <div class="section-header"><h3>🗓️ Reflection History</h3><button class="btn-secondary-pill compact" id="newJournalBtn"><i class="fa-solid fa-plus"></i> New entry</button></div>
+          <div class="journal-history-list" id="journalHistoryList"></div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <nav class="mobile-dock" aria-label="Điều hướng nhanh trên di động">
+    <button class="mobile-dock-link active" data-mobile-view="dashboard"><i class="fa-solid fa-house-chimney"></i><span data-mobile-label="dashboard">Home</span></button>
+    <button class="mobile-dock-link" data-mobile-view="habits"><i class="fa-solid fa-seedling"></i><span data-mobile-label="habits">Habits</span></button>
+    <button class="mobile-dock-link" data-mobile-view="tasks"><i class="fa-solid fa-list-check"></i><span data-mobile-label="tasks">Tasks</span></button>
+    <button class="mobile-dock-link" data-mobile-view="finance"><i class="fa-solid fa-wallet"></i><span data-mobile-label="finance">Finance</span></button>
+    <button class="mobile-dock-link" data-mobile-view="academics"><i class="fa-solid fa-graduation-cap"></i><span data-mobile-label="academics">Study</span></button>
+    <button class="mobile-dock-link" data-mobile-view="wellness"><i class="fa-solid fa-heart-pulse"></i><span data-mobile-label="wellness">Wellness</span></button>
+    <button class="mobile-dock-link" data-mobile-view="media"><i class="fa-solid fa-book-bookmark"></i><span data-mobile-label="media">Media</span></button>
+    <button class="mobile-dock-link" data-mobile-view="journal"><i class="fa-solid fa-feather-pointed"></i><span data-mobile-label="journal">Journal</span></button>
+  </nav>
+
+  <!-- WHITE-LABEL CUSTOMIZATION MODAL -->
+  <div id="customizeModal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="customizeModalTitle">
+    <div class="modal-card customize-modal-card">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span class="sparkle-icon">✦</span> <span id="customizeModalTitle">Customize Your Planner</span>
+        </div>
+        <button class="modal-close" id="closeCustomizeModal" aria-label="Đóng cửa sổ Customize">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">Đổi nhận diện, cover, nhạc, tên các hub và thành phần hiển thị. Mọi thay đổi được lưu trên thiết bị.</p>
+
+        <form id="customizeForm" class="customize-form">
+          <section class="customize-section">
+            <div class="customize-section-title"><i class="fa-solid fa-signature"></i> Brand & workspace</div>
+            <div class="customize-grid two-columns">
+              <label>Brand name<input id="customBrandName" type="text" maxlength="32" required /></label>
+              <label>Workspace title<input id="customWorkspaceTitle" type="text" maxlength="70" required /></label>
+              <label>Profile name<input id="customProfileName" type="text" maxlength="40" required /></label>
+              <label>Profile tagline<input id="customProfileTagline" type="text" maxlength="80" required /></label>
+              <label>Accent color<input id="customAccentColor" type="color" value="#5b8a67" /></label>
+              <label>Task Areas, cách nhau bằng dấu phẩy<input id="customTaskCategories" type="text" placeholder="Work, Study, Personal" required /></label>
+              <label>Weekly focus goal (minutes)<input id="customFocusWeeklyGoal" type="number" min="25" step="25" value="150" /></label>
+            </div>
+          </section>
+
+          <section class="customize-section">
+            <div class="customize-section-title"><i class="fa-solid fa-image"></i> Cover & background</div>
+            <div class="customize-grid two-columns">
+              <label>Cover image URL<input id="customCoverUrl" type="url" placeholder="https://.../cover.jpg" /></label>
+              <label>Hoặc tải ảnh từ máy<input id="customCoverFile" type="file" accept="image/*" /></label>
+              <label>Vị trí ảnh
+                <select id="customCoverPosition">
+                  <option value="center">Center</option>
+                  <option value="top">Top</option>
+                  <option value="bottom">Bottom</option>
+                  <option value="left">Left</option>
+                  <option value="right">Right</option>
+                </select>
+              </label>
+              <label class="inline-action-label">Cover mặc định<button type="button" class="btn-secondary-pill" id="resetCoverBtn"><i class="fa-solid fa-rotate-left"></i> Reset cover</button></label>
+            </div>
+            <small class="customize-help">Ảnh tải lên nên dưới 1 MB để lưu ổn định trong trình duyệt; ảnh lớn hơn nên dùng URL.</small>
+          </section>
+
+          <section class="customize-section">
+            <div class="customize-section-title"><i class="fa-solid fa-music"></i> Focus music</div>
+            <div class="customize-grid two-columns">
+              <label>Tên playlist / track<input id="customMusicName" type="text" maxlength="60" placeholder="My Focus Playlist" /></label>
+              <label>Audio URL<input id="customMusicUrl" type="url" placeholder="https://.../music.mp3" /></label>
+              <label>Hoặc tải nhạc từ máy<input id="customMusicFile" type="file" accept="audio/*" /></label>
+              <label class="inline-action-label">Nhạc mặc định<button type="button" class="btn-secondary-pill" id="resetMusicBtn"><i class="fa-solid fa-rotate-left"></i> Reset music</button></label>
+            </div>
+            <small class="customize-help">Có thể dùng MP3/OGG từ URL hoặc file dưới 2 MB. Nhạc dài nên dùng URL; trình phát sẽ tự lặp lại track.</small>
+          </section>
+
+          <section class="customize-section">
+            <div class="customize-section-title"><i class="fa-solid fa-table-cells-large"></i> Tên các khu vực</div>
+            <div class="customize-grid section-label-grid">
+              <label>Dashboard<input data-section-input="dashboard" type="text" required /></label>
+              <label>Habits<input data-section-input="habits" type="text" required /></label>
+              <label>Tasks<input data-section-input="tasks" type="text" required /></label>
+              <label>Finance<input data-section-input="finance" type="text" required /></label>
+              <label>Academics<input data-section-input="academics" type="text" required /></label>
+              <label>Wellness<input data-section-input="wellness" type="text" required /></label>
+              <label>Media<input data-section-input="media" type="text" required /></label>
+              <label>Journal<input data-section-input="journal" type="text" required /></label>
+            </div>
+          </section>
+
+          <section class="customize-section">
+            <div class="customize-section-title"><i class="fa-solid fa-eye"></i> Thành phần dashboard</div>
+            <div class="widget-toggle-grid">
+              <label><input type="checkbox" data-widget-toggle="dailyOverview" /> Daily overview</label>
+              <label><input type="checkbox" data-widget-toggle="quickLinks" /> Quick links</label>
+              <label><input type="checkbox" data-widget-toggle="efficiency" /> Efficiency tracker</label>
+              <label><input type="checkbox" data-widget-toggle="habits" /> Habits</label>
+              <label><input type="checkbox" data-widget-toggle="tasks" /> Tasks</label>
+              <label><input type="checkbox" data-widget-toggle="vision" /> Vision board</label>
+              <label><input type="checkbox" data-widget-toggle="music" /> Music player</label>
+              <label><input type="checkbox" data-widget-toggle="notes" /> Quick notes</label>
+              <label><input type="checkbox" data-widget-toggle="customComponents" /> Custom components</label>
+            </div>
+          </section>
+
+          <div class="customize-actions">
+            <button type="button" class="btn-secondary-pill" id="resetCustomizeBtn"><i class="fa-solid fa-rotate-left"></i> Mặc định</button>
+            <button type="submit" class="btn-primary-pill"><i class="fa-solid fa-check"></i> Áp dụng tùy chỉnh</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM COMPONENT BUILDER -->
+  <div id="componentModal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="componentModalTitle">
+    <div class="modal-card component-modal-card">
+      <div class="modal-header">
+        <div class="modal-title"><span class="sparkle-icon">✦</span> <span id="componentModalTitle">Add Component</span></div>
+        <button class="modal-close" id="closeComponentModal" aria-label="Đóng cửa sổ component">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="componentForm" class="component-form">
+          <input type="hidden" id="componentEditId" />
+          <div class="customize-grid two-columns">
+            <label>Component title<input id="componentTitleInput" type="text" maxlength="50" required placeholder="Weekly intention" /></label>
+            <label>Icon / Emoji<input id="componentIconInput" type="text" maxlength="4" value="✨" /></label>
+            <label>Loại component
+              <select id="componentTypeInput">
+                <option value="note">Note / Text</option>
+                <option value="checklist">Checklist</option>
+                <option value="metric">Metric / KPI</option>
+                <option value="link">Quick Link</option>
+              </select>
+            </label>
+            <label>Hiển thị tại hub
+              <select id="componentHubInput">
+                <option value="dashboard">Dashboard</option>
+                <option value="habits">Habits</option>
+                <option value="tasks">Tasks</option>
+                <option value="finance">Finance</option>
+                <option value="academics">Academics</option>
+                <option value="wellness">Wellness</option>
+                <option value="media">Media</option>
+                <option value="journal">Journal</option>
+              </select>
+            </label>
+            <label>Link URL (nếu chọn Quick Link)<input id="componentLinkInput" type="url" placeholder="https://..." /></label>
+          </div>
+          <label class="component-content-label">Nội dung
+            <textarea id="componentContentInput" rows="6" required placeholder="Với checklist, nhập mỗi mục trên một dòng. Với metric, dòng đầu là con số, các dòng sau là mô tả."></textarea>
+          </label>
+          <div class="customize-actions">
+            <button type="button" class="btn-secondary-pill" id="cancelComponentBtn">Cancel</button>
+            <button type="submit" class="btn-primary-pill"><i class="fa-solid fa-check"></i> Save component</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- NOTION EXPORT MODAL -->
+  <div id="exportModal" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="exportModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">
+          <span class="sparkle-icon">✨</span> <span id="exportModalTitle">Export & Setup to Notion in 60s</span>
+        </div>
+        <button class="modal-close" id="closeExportModal" aria-label="Đóng cửa sổ Export">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-intro">Sao chép cấu trúc dữ liệu và công thức để đưa planner của bạn vào Notion.</p>
+        
+        <div class="export-options-grid">
+          <div class="export-option-card">
+            <h4>📋 1. Copy Markdown for Notion</h4>
+            <p>Nhập trực tiếp vào trang Notion trống qua tính năng <b>Import -> Markdown</b>.</p>
+            <button class="btn-copy-code" id="copyMarkdownBtn"><i class="fa-solid fa-copy"></i> Copy Notion Markdown</button>
+          </div>
+
+          <div class="export-option-card">
+            <h4>📐 2. Formula 2.0 Snippets</h4>
+            <p>Bộ công thức tính Habit Streak, thanh tiến độ SVG/Unicode, ngân sách 50/30/20.</p>
+            <button class="btn-copy-code" id="copyFormulasBtn"><i class="fa-solid fa-code"></i> Copy Formulas Cheatsheet</button>
+          </div>
+
+        </div>
+
+        <div class="export-preview-box">
+          <label>Nội dung xem trước (Copy & Dán ngay):</label>
+          <textarea id="exportPreviewArea" readonly rows="8"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-secondary-pill" id="modalCloseAction">Đóng</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
